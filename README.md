@@ -20,8 +20,14 @@ on the web.
 
 ## Install
 
-Build the installer (below) and run it. It installs for you alone, with no admin prompt, and adds Visor to Open with for
-`.md`, `.markdown`, `.mdown`, and `.mkd`. To make it the default, use the banner on the start screen.
+1. Go to [Releases](https://github.com/adambennett/visor/releases/latest) and download `Visor_x.y.z_x64-setup.exe`.
+2. Run it. It installs for you alone, with no admin prompt.
+
+The installer is not signed, so Windows may say it protected your PC: choose **More info**, then **Run anyway**. If you would
+rather not run a download, [build it yourself](#build-from-source).
+
+Visor is then in Open with for `.md`, `.markdown`, `.mdown`, and `.mkd`. To make it the default, use the banner on the
+start screen. To remove it, use Installed apps in Windows Settings.
 
 ## Keys
 
@@ -48,7 +54,7 @@ Settings, open tabs, recent files, your dictionary, and the copies that changes 
 `%LOCALAPPDATA%\Visor`. A file's copy is made when you first open it; **Mark as read** replaces it. Files over 2 MB get no
 copy, and the oldest copies go once there are 2,000 or they take 200 MB.
 
-## Build
+## Build from source
 
 You need [Rust](https://rustup.rs), the Visual Studio Build Tools with the C++ workload, and [Node.js](https://nodejs.org)
 22 or later.
@@ -58,7 +64,7 @@ npm ci
 powershell -ExecutionPolicy RemoteSigned -File scripts\build.ps1
 ```
 
-The installer is then in `target\release\bundle\nsis`.
+The installer is then in `target\release\bundle\nsis`. Run it as above.
 
 ## Test
 
