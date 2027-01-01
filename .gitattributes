@@ -1,0 +1,4 @@
+# Keep LF in the repository and in the working copy, whatever core.autocrlf says.
+* text=auto eol=lf
+*.png binary
+*.ico binary

@@ -1,0 +1,126 @@
+%YAML 1.2
+---
+# A small PowerShell grammar for Visor's code blocks, written for syntect's fancy-regex engine (bat's own PowerShell
+# grammar needs Oniguruma, so two-face leaves it out of its fancy set). Enough to color what Markdown files hold:
+# comments, strings with their variables, here-strings, variables, cmdlets, parameters, operators, types, numbers.
+name: PowerShell
+file_extensions: [ps1, psm1, psd1, pwsh, ps]
+scope: source.powershell
+
+contexts:
+  main:
+    - match: '<#'
+      scope: punctuation.definition.comment.powershell
+      push: block_comment
+    - match: '(?:^|(?<=[\s;({|]))#.*$'
+      scope: comment.line.powershell
+    - match: '@"\s*$'
+      scope: punctuation.definition.string.begin.powershell
+      push: here_double
+    - match: '@''\s*$'
+      scope: punctuation.definition.string.begin.powershell
+      push: here_single
+    - match: '"'
+      scope: punctuation.definition.string.begin.powershell
+      push: double
+    - match: "'"
+      scope: punctuation.definition.string.begin.powershell
+      push: single
+    - include: variables
+    - match: '@[A-Za-z_]\w*'
+      scope: variable.other.powershell
+    - match: '\[(?=[A-Za-z_][\w.]*(\[\])?\])'
+      scope: punctuation.section.brackets.begin.powershell
+      push: type_name
+    - match: '(?i)(?<![\w-])(begin|break|catch|class|continue|data|default|do|dynamicparam|else|elseif|end|enum|exit|filter|finally|for|foreach|function|if|in|param|process|return|switch|throw|trap|try|until|using|while|workflow)(?![\w-])'
+      scope: keyword.control.powershell
+    - match: '(?i)(?<![\w-])-(eq|ne|gt|ge|lt|le|ieq|ine|ceq|cne|like|notlike|clike|cnotlike|match|notmatch|cmatch|cnotmatch|replace|creplace|ireplace|contains|notcontains|in|notin|is|isnot|as|and|or|not|xor|band|bor|bxor|bnot|shl|shr|split|join|f)(?![\w-])'
+      scope: keyword.operator.powershell
+    - match: '(?<![\w-])[A-Za-z]+-[A-Za-z][A-Za-z0-9]*(?![\w-])'
+      scope: support.function.powershell
+    - match: '(?<=[\s(])--?[A-Za-z_][\w-]*:?'
+      scope: variable.parameter.powershell
+    - match: '(?<![\w.$])(0x[0-9A-Fa-f]+|\d+(\.\d+)?([eE][+-]?\d+)?)(kb|mb|gb|tb|pb|KB|MB|GB|TB|PB)?(?![\w.])'
+      scope: constant.numeric.powershell
+    - match: '\|\||&&|[|;&]'
+      scope: keyword.operator.pipe.powershell
+    - match: '[=+\-*/%!]=?|\.\.|::'
+      scope: keyword.operator.powershell
+
+  variables:
+    - match: '\$\{[^}]*\}'
+      scope: variable.other.powershell
+    - match: '(?i)\$(true|false|null)\b'
+      scope: constant.language.powershell
+    - match: '(?i)\$(env|script|global|local|private|using|variable):[\w]+'
+      scope: variable.other.powershell
+    - match: '\$[\w?^$]+'
+      scope: variable.other.powershell
+
+  block_comment:
+    - meta_scope: comment.block.powershell
+    - match: '#>'
+      scope: punctuation.definition.comment.powershell
+      pop: true
+
+  double:
+    - meta_scope: string.quoted.double.powershell
+    - match: '`.'
+      scope: constant.character.escape.powershell
+    - match: '""'
+      scope: constant.character.escape.powershell
+    - match: '"'
+      scope: punctuation.definition.string.end.powershell
+      pop: true
+    - match: '\$\('
+      scope: punctuation.section.embedded.begin.powershell
+      push: subexpression
+    - include: variables
+
+  single:
+    - meta_scope: string.quoted.single.powershell
+    - match: "''"
+      scope: constant.character.escape.powershell
+    - match: "'"
+      scope: punctuation.definition.string.end.powershell
+      pop: true
+
+  here_double:
+    - meta_scope: string.quoted.double.heredoc.powershell
+    - match: '^"@'
+      scope: punctuation.definition.string.end.powershell
+      pop: true
+    - match: '\$\('
+      scope: punctuation.section.embedded.begin.powershell
+      push: subexpression
+    - include: variables
+
+  here_single:
+    - meta_scope: string.quoted.single.heredoc.powershell
+    - match: "^'@"
+      scope: punctuation.definition.string.end.powershell
+      pop: true
+
+  subexpression:
+    - clear_scopes: 1
+    - meta_scope: meta.embedded.powershell
+    - match: '\)'
+      scope: punctuation.section.embedded.end.powershell
+      pop: true
+    - match: '\('
+      push: parens
+    - include: main
+
+  parens:
+    - match: '\)'
+      pop: true
+    - match: '\('
+      push: parens
+    - include: main
+
+  type_name:
+    - match: '\]'
+      scope: punctuation.section.brackets.end.powershell
+      pop: true
+    - match: '[\w.]+(\[\])?'
+      scope: storage.type.powershell

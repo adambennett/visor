@@ -1,0 +1,100 @@
+<!-- title: Some("Visor sample: rich elements") -->
+<!-- words: 150 -->
+<!-- front matter: title = Visor sample -->
+<!-- front matter: description = Every element Visor draws, for previews and checks -->
+<!-- front matter: sample = kind: everything · version: 1 -->
+<h1 id="visor-sample-rich-elements" data-sourcepos="2:1-2:29">Visor sample: rich elements<a href="#visor-sample-rich-elements" aria-label="Link to heading 'Visor sample: rich elements'" data-heading-content="Visor sample: rich elements" class="anchor"></a></h1>
+<p data-sourcepos="4:1-5:105">A paragraph with <strong data-sourcepos="4:18-4:25">bold</strong>, <em data-sourcepos="4:28-4:35">italic</em>, <del data-sourcepos="4:38-4:47">struck</del>, <code data-sourcepos="4:50-4:62">inline code</code>, a <a data-sourcepos="4:67-4:97" href="https://example.com">web link</a>, a
+<a data-sourcepos="5:1-5:37" href="../../README.md">link to the README</a>, and a <a data-sourcepos="5:46-5:68" href="#tables">section link</a>. Keys: <kbd>Ctrl</kbd>+<kbd>B</kbd>.</p>
+<div class="markdown-alert markdown-alert-note" data-sourcepos="7:1-8:45">
+<p class="markdown-alert-title">Note</p>
+<p data-sourcepos="8:3-8:45">Front matter shows as the small card above.</p>
+</div>
+<div class="markdown-alert markdown-alert-tip" data-sourcepos="10:1-11:30">
+<p class="markdown-alert-title">Tip</p>
+<p data-sourcepos="11:3-11:30">Ctrl+B hides the side panel.</p>
+</div>
+<div class="markdown-alert markdown-alert-important" data-sourcepos="13:1-14:55">
+<p class="markdown-alert-title">Important</p>
+<p data-sourcepos="14:3-14:55">Mark as read starts the review marks again from here.</p>
+</div>
+<div class="markdown-alert markdown-alert-warning" data-sourcepos="16:1-17:40">
+<p class="markdown-alert-title">Warning</p>
+<p data-sourcepos="17:3-17:40">A file over 2 MB gets no review marks.</p>
+</div>
+<div class="markdown-alert markdown-alert-caution" data-sourcepos="19:1-20:36">
+<p class="markdown-alert-title">Caution</p>
+<p data-sourcepos="20:3-20:36">A script in a document never runs.</p>
+</div>
+<h2 id="code" data-sourcepos="22:1-22:7">Code<a href="#code" aria-label="Link to heading 'Code'" data-heading-content="Code" class="anchor"></a></h2>
+<pre class="syntax-highlighting" data-sourcepos="24:1-31:3"><code class="language-rust"><span class="source rust"><span class="comment line documentation rust"><span class="punctuation definition comment rust">///</span> Renders a document.
+</span><span class="meta function rust"><span class="meta function rust"><span class="storage modifier rust">pub</span> <span class="storage type function rust">fn</span> </span><span class="entity name function rust">render</span></span><span class="meta function rust"><span class="meta function parameters rust"><span class="punctuation section parameters begin rust">(</span><span class="variable parameter rust">source</span><span class="punctuation separator rust">:</span> <span class="keyword operator rust">&amp;</span><span class="storage type rust">str</span>, <span class="variable parameter rust">base_dir</span><span class="punctuation separator rust">:</span> <span class="meta generic rust"><span class="support type rust">Option</span><span class="punctuation definition generic begin rust">&lt;</span><span class="keyword operator rust">&amp;</span>Path<span class="punctuation definition generic end rust">&gt;</span></span></span><span class="meta function rust"><span class="meta function parameters rust"><span class="punctuation section parameters end rust">)</span></span></span></span><span class="meta function rust"> <span class="meta function return-type rust"><span class="punctuation separator rust">-&gt;</span> Rendered</span> </span><span class="meta function rust"><span class="meta block rust"><span class="punctuation section block begin rust">{</span>
+    <span class="storage type rust">let</span> wait <span class="keyword operator assignment rust">=</span> <span class="meta path rust">Duration<span class="punctuation accessor rust">::</span></span>from_millis<span class="meta group rust"><span class="punctuation section group begin rust">(</span><span class="constant numeric integer decimal rust">150</span></span><span class="meta group rust"><span class="punctuation section group end rust">)</span></span><span class="punctuation terminator rust">;</span>
+    <span class="storage type rust">let</span> count <span class="keyword operator assignment rust">=</span> <span class="constant numeric integer decimal rust">42</span><span class="punctuation terminator rust">;</span>
+    <span class="support macro rust">println!</span><span class="meta group rust"><span class="punctuation section group begin rust">(</span></span><span class="meta group rust"><span class="string quoted double rust"><span class="punctuation definition string begin rust">"</span><span class="constant other placeholder rust">{count}</span> words in <span class="constant other placeholder rust">{:?}</span><span class="punctuation definition string end rust">"</span></span></span><span class="meta group rust"><span class="punctuation separator rust">,</span> wait<span class="punctuation section group end rust">)</span></span><span class="punctuation terminator rust">;</span>
+</span><span class="meta block rust"><span class="punctuation section block end rust">}</span></span></span>
+</span></code></pre>
+<pre class="syntax-highlighting" data-sourcepos="33:1-35:3"><code class="language-json"><span class="source json"><span class="meta mapping json"><span class="punctuation section mapping begin json">{</span> </span><span class="meta mapping key json"><span class="string quoted double json"><span class="punctuation definition string begin json">"</span>name<span class="punctuation definition string end json">"</span></span></span><span class="meta mapping json"><span class="punctuation separator mapping key-value json">:</span> </span><span class="meta mapping value json"><span class="string quoted double json"><span class="punctuation definition string begin json">"</span>visor<span class="punctuation definition string end json">"</span></span><span class="punctuation separator mapping pair json">,</span> </span><span class="meta mapping key json"><span class="string quoted double json"><span class="punctuation definition string begin json">"</span>version<span class="punctuation definition string end json">"</span></span></span><span class="meta mapping value json"><span class="punctuation separator mapping key-value json">:</span> </span><span class="meta mapping value json"><span class="string quoted double json"><span class="punctuation definition string begin json">"</span>1.0.0<span class="punctuation definition string end json">"</span></span><span class="punctuation separator mapping pair json">,</span> </span><span class="meta mapping key json"><span class="string quoted double json"><span class="punctuation definition string begin json">"</span>private<span class="punctuation definition string end json">"</span></span></span><span class="meta mapping value json"><span class="punctuation separator mapping key-value json">:</span> </span><span class="meta mapping value json"><span class="constant language json">true</span><span class="punctuation separator mapping pair json">,</span> </span><span class="meta mapping key json"><span class="string quoted double json"><span class="punctuation definition string begin json">"</span>rail<span class="punctuation definition string end json">"</span></span></span><span class="meta mapping value json"><span class="punctuation separator mapping key-value json">:</span> </span><span class="meta mapping value json"><span class="constant language json">false</span> <span class="punctuation section mapping end json">}</span></span>
+</span></code></pre>
+<pre class="syntax-highlighting" data-sourcepos="37:1-39:3"><code class="language-powershell"><span class="source powershell">powershell <span class="variable parameter powershell">-ExecutionPolicy</span> RemoteSigned <span class="variable parameter powershell">-File</span> scripts\build.ps1
+</span></code></pre>
+<h2 id="tables" data-sourcepos="41:1-41:9">Tables<a href="#tables" aria-label="Link to heading 'Tables'" data-heading-content="Tables" class="anchor"></a></h2>
+<table data-sourcepos="43:1-47:54">
+<thead>
+<tr data-sourcepos="43:1-43:27">
+<th data-sourcepos="43:2-43:7">Step</th>
+<th data-sourcepos="43:9-43:14" align="center">What</th>
+<th data-sourcepos="43:16-43:26">Done when</th>
+</tr>
+</thead>
+<tbody>
+<tr data-sourcepos="45:1-45:52">
+<td data-sourcepos="45:2-45:4">1</td>
+<td data-sourcepos="45:6-45:11" align="center">Open</td>
+<td data-sourcepos="45:13-45:51">a double-clicked <code data-sourcepos="45:31-45:35">.md</code> opens in Visor</td>
+</tr>
+<tr data-sourcepos="46:1-46:50">
+<td data-sourcepos="46:2-46:4">2</td>
+<td data-sourcepos="46:6-46:11" align="center">Read</td>
+<td data-sourcepos="46:13-46:49">a long document is easy on the eyes</td>
+</tr>
+<tr data-sourcepos="47:1-47:54">
+<td data-sourcepos="47:2-47:4">3</td>
+<td data-sourcepos="47:6-47:13" align="center">Follow</td>
+<td data-sourcepos="47:15-47:53">an edit made elsewhere shows in place</td>
+</tr>
+</tbody>
+</table>
+<h2 id="lists" data-sourcepos="49:1-49:8">Lists<a href="#lists" aria-label="Link to heading 'Lists'" data-heading-content="Lists" class="anchor"></a></h2>
+<ul class="contains-task-list" data-sourcepos="51:1-53:27">
+<li class="task-list-item" data-sourcepos="51:1-51:24"><input type="checkbox" class="task-list-item-checkbox" checked="" disabled=""> Render with comrak</li>
+<li class="task-list-item" data-sourcepos="52:1-52:19"><input type="checkbox" class="task-list-item-checkbox" checked="" disabled=""> The navy look</li>
+<li class="task-list-item" data-sourcepos="53:1-53:27"><input type="checkbox" class="task-list-item-checkbox" disabled=""> Something still to do</li>
+</ul>
+<ol data-sourcepos="55:1-58:10">
+<li data-sourcepos="55:1-55:8">First</li>
+<li data-sourcepos="56:1-58:10">Second
+<ul data-sourcepos="57:4-58:10">
+<li data-sourcepos="57:4-57:11">nested</li>
+<li data-sourcepos="58:4-58:10">items</li>
+</ul>
+</li>
+</ol>
+<h3 id="a-third-level-heading" data-sourcepos="60:1-60:25">A third-level heading<a href="#a-third-level-heading" aria-label="Link to heading 'A third-level heading'" data-heading-content="A third-level heading" class="anchor"></a></h3>
+<p data-sourcepos="62:1-62:8">A quote:</p>
+<blockquote data-sourcepos="64:1-64:43">
+<p data-sourcepos="64:3-64:43">Plain quotes stay quiet, with a gray bar.</p>
+</blockquote>
+<details>
+<summary>More detail</summary>
+<p data-sourcepos="69:1-69:20">Hidden until opened.</p>
+</details>
+<p data-sourcepos="73:1-73:15">A footnote.<sup data-sourcepos="73:12-73:15" class="footnote-ref"><a href="#fn-1" id="fnref-1" data-footnote-ref="">1</a></sup></p>
+<hr data-sourcepos="75:1-75:3">
+<section data-sourcepos="77:1-77:34" class="footnotes" data-footnotes="">
+<ol>
+<li data-sourcepos="77:1-77:34" id="fn-1">
+<p data-sourcepos="77:7-77:34">Footnotes gather at the end. <a href="#fnref-1" class="footnote-backref" data-footnote-backref="" data-footnote-backref-idx="1" aria-label="Back to reference 1">↩</a></p>
+</li>
+</ol>
+</section>

@@ -1,0 +1,38 @@
+<!-- title: Some("Code sample") -->
+<!-- words: 20 -->
+<h1 id="code-sample" data-sourcepos="1:1-1:13">Code sample<a href="#code-sample" aria-label="Link to heading 'Code sample'" data-heading-content="Code sample" class="anchor"></a></h1>
+<p data-sourcepos="3:1-3:40">A made-up page for checking code colors.</p>
+<pre class="syntax-highlighting" data-sourcepos="5:1-13:3"><code class="language-powershell"><span class="source powershell"><span class="comment line powershell"># Build and install the test copy</span>
+<span class="variable other powershell">$env:VISOR_INSTANCE</span> <span class="keyword operator powershell">=</span> <span class="string quoted double powershell"><span class="punctuation definition string begin powershell">"</span>test-<span class="variable other powershell">$Name</span><span class="punctuation definition string end powershell">"</span></span>
+<span class="support function powershell">Get-ChildItem</span> <span class="variable parameter powershell">-Path</span> C:\Temp <span class="variable parameter powershell">-Filter</span> <span class="keyword operator powershell">*</span>.md <span class="keyword operator pipe powershell">|</span> <span class="support function powershell">Where-Object</span> { <span class="variable other powershell">$_</span>.Length <span class="keyword operator powershell">-gt</span> <span class="constant numeric powershell">10KB</span> }
+<span class="punctuation section brackets begin powershell">[</span><span class="storage type powershell">string</span><span class="punctuation section brackets end powershell">]</span><span class="variable other powershell">$note</span> <span class="keyword operator powershell">=</span> <span class="string quoted double heredoc powershell"><span class="punctuation definition string begin powershell">@"
+</span>Built </span><span class="meta embedded powershell"><span class="punctuation section embedded begin powershell">$(</span><span class="variable other powershell">$build</span>.Version<span class="punctuation section embedded end powershell">)</span></span><span class="string quoted double heredoc powershell"> on </span><span class="meta embedded powershell"><span class="punctuation section embedded begin powershell">$(</span><span class="support function powershell">Get-Date</span><span class="punctuation section embedded end powershell">)</span></span><span class="string quoted double heredoc powershell">
+<span class="punctuation definition string end powershell">"@</span></span>
+<span class="keyword control powershell">if</span> (<span class="variable other powershell">$result</span> <span class="keyword operator powershell">-eq</span> <span class="constant language powershell">$null</span>) { <span class="keyword control powershell">exit</span> <span class="constant numeric powershell">1</span> } <span class="keyword control powershell">else</span> { <span class="support function powershell">Write-Host</span> <span class="string quoted single powershell"><span class="punctuation definition string begin powershell">'</span>done<span class="punctuation definition string end powershell">'</span></span> <span class="variable parameter powershell">-ForegroundColor</span> Green }
+</span></code></pre>
+<pre class="syntax-highlighting" data-sourcepos="15:1-17:3"><code class="language-sql"><span class="source sql"><span class="keyword other DML sql">SELECT</span> id, name <span class="keyword other DML sql">FROM</span> plant <span class="keyword other DML sql">WHERE</span> status <span class="keyword operator comparison sql">=</span> <span class="string quoted single sql"><span class="punctuation definition string begin sql">'</span>THIRSTY<span class="punctuation definition string end sql">'</span></span> <span class="keyword operator logical sql">AND</span> created <span class="keyword operator comparison sql">&gt;</span> <span class="string quoted single sql"><span class="punctuation definition string begin sql">'</span>2026-01-01<span class="punctuation definition string end sql">'</span></span>;
+</span></code></pre>
+<pre class="syntax-highlighting" data-sourcepos="19:1-21:3"><code class="language-ts"><span class="source ts"><span class="meta var expr ts"><span class="storage type ts">const</span> <span class="meta var-single-variable expr ts"><span class="meta definition variable ts"><span class="variable other constant ts">tabs</span></span><span class="meta type annotation ts"><span class="keyword operator type annotation ts">:</span> <span class="entity name type ts">Tab</span><span class="meta type tuple ts"><span class="meta brace square ts">[</span><span class="meta brace square ts">]</span></span> </span></span><span class="keyword operator assignment ts">=</span> <span class="meta function-call ts"><span class="variable other object ts">state</span><span class="punctuation accessor ts">.</span><span class="variable other object property ts">tabs</span><span class="punctuation accessor ts">.</span><span class="entity name function ts">filter</span></span><span class="meta brace round ts">(</span><span class="meta arrow ts"><span class="meta parameters ts"><span class="punctuation definition parameters begin ts">(</span><span class="variable parameter ts">t</span><span class="punctuation definition parameters end ts">)</span></span> </span><span class="meta arrow ts"><span class="storage type function arrow ts">=&gt;</span> </span><span class="variable other object ts">t</span><span class="punctuation accessor ts">.</span><span class="variable other property ts">path</span> <span class="keyword operator comparison ts">!==</span> <span class="constant language null ts">null</span><span class="meta brace round ts">)</span></span><span class="punctuation terminator statement ts">;</span>
+</span></code></pre>
+<table data-sourcepos="23:1-26:15">
+<thead>
+<tr data-sourcepos="23:1-23:15">
+<th data-sourcepos="23:2-23:7">Step</th>
+<th data-sourcepos="23:9-23:14">What</th>
+</tr>
+</thead>
+<tbody>
+<tr data-sourcepos="25:1-25:13">
+<td data-sourcepos="25:2-25:4">1</td>
+<td data-sourcepos="25:6-25:12">Build</td>
+</tr>
+<tr data-sourcepos="26:1-26:15">
+<td data-sourcepos="26:2-26:4">2</td>
+<td data-sourcepos="26:6-26:14">Install</td>
+</tr>
+</tbody>
+</table>
+<div class="markdown-alert markdown-alert-warning" data-sourcepos="28:1-29:32">
+<p class="markdown-alert-title">Warning</p>
+<p data-sourcepos="29:3-29:32">Close Visor before installing.</p>
+</div>

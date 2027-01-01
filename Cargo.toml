@@ -1,0 +1,29 @@
+[workspace]
+members = ["crates/visor-core", "src-tauri"]
+resolver = "3"
+
+[workspace.package]
+version = "1.0.0"
+edition = "2024"
+license = "MIT"
+authors = ["Adam Bennett"]
+repository = "https://github.com/adambennett/visor"
+
+[workspace.dependencies]
+percent-encoding = "2.3.2"
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.158"
+visor-core = { path = "crates/visor-core" }
+
+# Line tables keep file and line numbers in a backtrace without full debug info.
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+debug = false
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = 3
+strip = true

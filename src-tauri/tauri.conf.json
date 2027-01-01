@@ -1,0 +1,52 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Visor",
+  "mainBinaryName": "visor",
+  "version": "1.0.0",
+  "identifier": "app.visor.reader",
+  "build": {
+    "frontendDist": "../ui",
+    "beforeBuildCommand": "npm run build",
+    "beforeDevCommand": "npm run build"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "label": "main",
+        "title": "Visor",
+        "width": 1280,
+        "height": 860,
+        "minWidth": 640,
+        "minHeight": 420,
+        "center": true,
+        "decorations": false,
+        "visible": false,
+        "backgroundColor": "#182743"
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; img-src 'self' data: blob: http://vfile.localhost https:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src ipc: http://ipc.localhost"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "publisher": "Visor",
+    "shortDescription": "A small Markdown reader",
+    "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.ico"],
+    "fileAssociations": [
+      {
+        "ext": ["md", "markdown", "mdown", "mkd"],
+        "name": "Visor.Markdown",
+        "description": "Markdown document",
+        "role": "Viewer",
+        "mimeType": "text/markdown"
+      }
+    ],
+    "windows": {
+      "webviewInstallMode": { "type": "downloadBootstrapper", "silent": false },
+      "nsis": { "installMode": "currentUser", "installerHooks": "./installer-hooks.nsh" }
+    }
+  }
+}

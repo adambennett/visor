@@ -1,0 +1,26 @@
+[package]
+name = "visor-core"
+description = "Visor's Markdown renderer, review marks, edits, and spell check"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[dependencies]
+ammonia = "4.2.9"
+comrak = { version = "1.5.0", default-features = false, features = ["syntect-fancy"] }
+percent-encoding.workspace = true
+serde.workspace = true
+similar = "3.3.0"
+spellbook = "0.4.2"
+syntect = { version = "5.3.0", default-features = false, features = ["parsing", "dump-load", "regex-fancy"] }
+
+[build-dependencies]
+# The code highlighter's syntaxes are put together at build time (syntect's own, bat's extra ones through two-face, and
+# Visor's PowerShell) and loaded from one dump at run time, which is far quicker than building the set at every start.
+syntect = { version = "5.3.0", default-features = false, features = ["parsing", "yaml-load", "dump-create", "regex-fancy"] }
+two-face = { version = "0.5.3", default-features = false, features = ["syntect-fancy"] }
+
+[dev-dependencies]
+serde_json.workspace = true

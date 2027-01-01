@@ -1,0 +1,39 @@
+[package]
+name = "visor"
+description = "Visor, a small Markdown reader"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[lib]
+name = "visor_lib"
+crate-type = ["rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2.8.1", features = [] }
+
+[dependencies]
+notify-debouncer-mini = "0.8.0"
+percent-encoding.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tauri = { version = "2.13.1", features = ["tray-icon"] }
+tauri-plugin-dialog = "2.9.0"
+tauri-plugin-opener = "2.7.3"
+tauri-plugin-single-instance = "2.5.5"
+tauri-plugin-window-state = "2.5.1"
+visor-core.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+# ReplaceFileW: an edited file is saved through a temp file that takes the original's place, keeping its attributes.
+# OpenClipboard and GlobalLock: the editing menu's Paste reads the clipboard's text.
+# SetWindowPos: a quiet test run's window sits behind the others.
+windows-sys = { version = "0.101.0", features = [
+  "Win32_Foundation",
+  "Win32_Storage_FileSystem",
+  "Win32_System_DataExchange",
+  "Win32_System_Memory",
+  "Win32_UI_WindowsAndMessaging",
+] }

@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Visor</title>
+<link rel="stylesheet" href="reader.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="vg-tile" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c9bbff"/><stop offset="0.55" stop-color="#8466ea"/><stop offset="1" stop-color="#4a2ca6"/></linearGradient>
+    <linearGradient id="vg-visor" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#16384d"/><stop offset="1" stop-color="#071c24"/></linearGradient>
+    <linearGradient id="vg-glint" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d8ccff" stop-opacity="0"/><stop offset="0.5" stop-color="#e4dcff" stop-opacity="0.95"/><stop offset="1" stop-color="#d8ccff" stop-opacity="0"/></linearGradient>
+    <linearGradient id="vg-gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.38"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <clipPath id="vg-visor-clip"><path d="M11 27c0-7 9-11 21-11s21 4 21 11v3c0 5-5 8-11 8H22c-6 0-11-3-11-8z"/></clipPath>
+  </defs>
+  <symbol id="logo" viewBox="0 0 64 64">
+    <rect width="64" height="64" rx="15" fill="url(#vg-tile)"/>
+    <path d="M0 15A15 15 0 0 1 15 0h34a15 15 0 0 1 15 15v9C46 30 18 30 0 24z" fill="url(#vg-gloss)"/>
+    <path d="M11 27c0-7 9-11 21-11s21 4 21 11v3c0 5-5 8-11 8H22c-6 0-11-3-11-8z" fill="url(#vg-visor)" stroke="#fff" stroke-width="2.6"/>
+    <g clip-path="url(#vg-visor-clip)"><rect x="18" y="8" width="7" height="40" fill="url(#vg-glint)" transform="rotate(28 32 27)"/><rect x="28" y="8" width="3" height="40" fill="url(#vg-glint)" opacity="0.7" transform="rotate(28 32 27)"/></g>
+    <rect x="17" y="44" width="30" height="4.2" rx="2.1" fill="#fff"/>
+    <rect x="17" y="51" width="19" height="4.2" rx="2.1" fill="#fff" opacity="0.72"/>
+  </symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4M16 13H8M16 17H8M10 9H8"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="14" height="14" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
+  <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M21.17 6.81a1 1 0 0 0-3.99-3.99L3.84 16.17a2 2 0 0 0-.5.83l-1.32 4.35a.5.5 0 0 0 .62.62l4.35-1.32a2 2 0 0 0 .83-.5z"/><path d="m15 5 4 4"/></symbol>
+  <symbol id="i-width" viewBox="0 0 24 24"><path d="M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="m18 15-6-6-6 6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M20 7h-9M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></symbol>
+  <!-- The thumbtack: its colors come from --pin-face, --pin-shade, --pin-needle. -->
+  <symbol id="i-tack" viewBox="0 0 24 24"><g stroke="none"><path d="M10.6 12 12 13.4 4.2 20.6a.6.6 0 0 1-.8-.8z" fill="var(--pin-needle)"/><circle cx="14.6" cy="9.4" r="6.2" fill="var(--pin-face)"/><path d="M19.9 6.2a6.2 6.2 0 0 1-8.5 8.5 7.6 7.6 0 0 0 8.5-8.5z" fill="var(--pin-shade)"/></g></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 17v5M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></symbol>
+  <symbol id="i-diff" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M9 10h6M12 13V7M9 17h6"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></symbol>
+  <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5M9 18h6M10 22h4"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4M12 17h.01"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></symbol>
+  <symbol id="i-hash" viewBox="0 0 24 24"><path d="M4 9h16M4 15h16M10 3 8 21M16 3l-2 18"/></symbol>
+  <symbol id="i-focus" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 19.88 0 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-19.88 0"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-type" viewBox="0 0 24 24"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2zM22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></symbol>
+  <symbol id="i-window" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></symbol>
+  <symbol id="i-panel" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/></symbol>
+  <symbol id="i-panel-close" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M16 15l-3-3 3-3"/></symbol>
+  <symbol id="w-min" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="w-restore" viewBox="0 0 24 24"><rect x="5" y="8" width="11" height="11" rx="1.5"/><path d="M8 8V6.5A1.5 1.5 0 0 1 9.5 5h8A1.5 1.5 0 0 1 19 6.5v8a1.5 1.5 0 0 1-1.5 1.5H16"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15-6.7L21 8M21 3v5h-5M21 12a9 9 0 0 1-15 6.7L3 16M3 21v-5h5"/></symbol>
+  <symbol id="i-clip" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 12h6M9 16h4"/></symbol>
+  <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></symbol>
+  <symbol id="i-folder-open" viewBox="0 0 24 24"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/></symbol>
+  <symbol id="i-keyboard" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 9h.01M10 9h.01M14 9h.01M18 9h.01M6 13h.01M18 13h.01M10 13h4M7 16h10"/></symbol>
+  <symbol id="w-max" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="1.5"/></symbol>
+  <!-- The editing toolbar and the right-click menus (the same 24px line style as the rest). -->
+  <symbol id="i-bold" viewBox="0 0 24 24"><path d="M6 12h8a4 4 0 0 1 0 8H7a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h6.5a4 4 0 0 1 0 8"/></symbol>
+  <symbol id="i-italic" viewBox="0 0 24 24"><path d="M19 4h-9M14 20H5M15 4 9 20"/></symbol>
+  <symbol id="i-strike" viewBox="0 0 24 24"><path d="M16 4H9a3 3 0 0 0-2.83 4M14 12a4 4 0 0 1 0 8H6M4 12h16"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></symbol>
+  <symbol id="i-code-block" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="m10 9-3 3 3 3M14 15l3-3-3-3"/></symbol>
+  <symbol id="i-list-ordered" viewBox="0 0 24 24"><path d="M10 6h11M10 12h11M10 18h11M4 4h1v5M4 9h2M6 19H4c0-1 2-2 2-3.2S5 14 4 14.5"/></symbol>
+  <symbol id="i-list-task" viewBox="0 0 24 24"><path d="m3 6 2 2 4-4M3 16l2 2 4-4M13 6h8M13 12h8M13 18h8"/></symbol>
+  <symbol id="i-quote" viewBox="0 0 24 24"><path d="M4 5v14M9 6h11M9 12h11M9 18h7"/></symbol>
+  <symbol id="i-table" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 9v12M15 9v12"/></symbol>
+  <symbol id="i-rule" viewBox="0 0 24 24"><path d="M3 12h18M8 7l4-3 4 3M16 17l-4 3-4-3"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></symbol>
+  <symbol id="i-redo" viewBox="0 0 24 24"><path d="m15 14 5-5-5-5M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></symbol>
+  <symbol id="i-scissors" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88M14.47 14.48 20 20M8.12 8.12 12 12"/></symbol>
+  <symbol id="i-paste" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M8 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2M16 4h2a2 2 0 0 1 2 2v4M21 14H11M15 10l-4 4 4 4"/></symbol>
+  <symbol id="i-row-above" viewBox="0 0 24 24"><rect x="3" y="12" width="18" height="9" rx="2"/><path d="M12 3v6M9 6h6"/></symbol>
+  <symbol id="i-row-below" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="9" rx="2"/><path d="M12 15v6M9 18h6"/></symbol>
+  <symbol id="i-col-left" viewBox="0 0 24 24"><rect x="12" y="3" width="9" height="18" rx="2"/><path d="M3 12h6M6 9v6"/></symbol>
+  <symbol id="i-col-right" viewBox="0 0 24 24"><rect x="3" y="3" width="9" height="18" rx="2"/><path d="M15 12h6M18 9v6"/></symbol>
+  <symbol id="i-row-del" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="10" rx="2"/><path d="M9 12h6"/></symbol>
+  <symbol id="i-col-del" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M10 12h4"/></symbol>
+  <symbol id="i-explorer" viewBox="0 0 24 24"><path d="M2 9V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2v2"/><path d="M2 9h20v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z"/><path d="m11 13 3 2-3 2"/></symbol>
+  <symbol id="i-tab-new" viewBox="0 0 24 24"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+  <symbol id="i-fold" viewBox="0 0 24 24"><path d="m7 20 5-5 5 5M7 4l5 5 5-5"/></symbol>
+  <symbol id="i-unfold" viewBox="0 0 24 24"><path d="m7 15 5 5 5-5M7 9l5-5 5 5"/></symbol>
+</svg>
+
+<div class="app s-start" id="app">
+  <header class="titlebar" data-tauri-drag-region>
+    <div class="brand" data-tauri-drag-region><svg><use href="#logo"/></svg>Visor</div>
+    <button class="ibtn rail-btn on" id="b-rail" data-tip="Hide the side panel (Ctrl+B)"><svg class="i"><use href="#i-panel"/></svg></button>
+    <nav class="tabs" id="tabs" data-tauri-drag-region></nav>
+    <div class="tb-actions">
+      <button class="ibtn" id="b-copy" data-tip="Copy the selection, or the whole file (Ctrl+Shift+C)" aria-label="Copy"><svg class="i"><use href="#i-clip"/></svg></button>
+      <button class="ibtn" id="b-find" data-tip="Find in this file (Ctrl+F)"><svg class="i"><use href="#i-search"/></svg></button>
+      <button class="ibtn" id="b-width" data-tip="Reading width"><svg class="i"><use href="#i-width"/></svg></button>
+      <button class="ibtn" id="b-focus" data-tip="Focus (F11)"><svg class="i"><use href="#i-focus"/></svg></button>
+      <span class="vsep"></span>
+      <button class="edit-btn" id="b-edit" data-tip="Edit this file here (Ctrl+E)"><svg class="i"><use href="#i-pencil"/></svg><span id="b-edit-t">Edit</span></button>
+      <button class="ibtn" id="b-more" data-tip="More"><svg class="i"><use href="#i-more"/></svg></button>
+    </div>
+    <div class="winctl">
+      <button id="b-min" data-tip="Minimize"><svg class="i"><use href="#w-min"/></svg></button>
+      <button id="b-max" data-tip="Maximize"><svg class="i"><use href="#w-max"/></svg></button>
+      <button id="b-close" class="close" data-tip="Close"><svg class="i"><use href="#i-x"/></svg></button>
+    </div>
+  </header>
+
+  <div class="main">
+    <aside class="rail">
+      <div class="rail-top">
+        <div class="seg" id="railseg">
+          <button data-pane="outline" class="on"><svg class="i"><use href="#i-list"/></svg>Outline</button>
+          <button data-pane="files" data-tip="The Markdown files in this file's folder"><svg class="i"><use href="#i-folder"/></svg>Files <span class="cnt" id="files-n" hidden></span></button>
+        </div>
+        <button class="ibtn sm" id="b-rail-hide" data-tip="Hide the side panel (Ctrl+B)"><svg class="i"><use href="#i-panel-close"/></svg></button>
+      </div>
+      <div class="pane on" id="pane-outline">
+        <label class="filter"><svg class="i"><use href="#i-search"/></svg><input id="ol-filter" placeholder="Filter headings" spellcheck="false" autocomplete="off"></label>
+        <div class="rail-list" id="outline"></div>
+        <div class="rail-foot"><div class="prog"><i id="prog"></i></div><div class="row"><span id="prog-pct">0% read</span><span id="prog-left"></span></div></div>
+      </div>
+      <div class="pane" id="pane-files">
+        <div class="folder-head" id="fl-head"></div>
+        <div class="rail-list" id="files"></div>
+        <div class="rail-foot"><div class="row"><span id="fl-count"></span><span class="fl-chg" id="fl-changed" data-tip="Changed since you last read them"></span></div></div>
+      </div>
+    </aside>
+
+    <section class="viewport" id="viewport">
+      <div class="review-bar" id="review-bar">
+        <span class="ftile amber"><svg class="i"><use href="#i-diff"/></svg></span>
+        <div class="rb-text"><b id="rb-title">Changed since you last read it</b><span id="rb-sub"></span></div>
+        <div class="chips" id="rb-chips"></div>
+        <div class="rb-actions">
+          <button class="tgl-text" id="rb-del" type="button" data-tip="Show the words taken out of a changed block, struck through"><span class="tog on" id="rb-del-tog"></span><span class="tl">Removed words</span></button>
+          <button class="btn sq" id="rb-prev" type="button" data-tip="Previous change (Shift+F8)"><svg class="i"><use href="#i-up"/></svg></button>
+          <button class="btn" id="rb-next" type="button" data-tip="Next change (F8)">Next change <kbd>F8</kbd></button>
+          <button class="btn" id="rb-show" type="button" data-tip="Mark every changed block anyway" hidden>Show marks</button>
+          <button class="btn primary" id="rb-read" type="button" data-tip="Take this version as read: the marks clear, and the next change is marked against it"><svg class="i"><use href="#i-check"/></svg>Mark as read</button>
+        </div>
+      </div>
+      <div class="review-bar edit-bar" id="edit-bar" role="alert">
+        <span class="ftile red"><svg class="i"><use href="#i-alert"/></svg></span>
+        <div class="rb-text"><b id="eb-title">This file changed on disk while you were editing it</b><span id="eb-sub"></span></div>
+        <div class="rb-actions">
+          <button class="btn" id="eb-theirs" type="button" data-tip="Drop your edits and show the file as it is on disk now">Take theirs</button>
+          <button class="btn primary" id="eb-mine" type="button" data-tip="Write your version over the one on disk">Keep mine</button>
+          <button class="btn" id="eb-drop" type="button" data-tip="Drop the edits not saved yet and show the file as it is on disk" hidden>Discard my edits</button>
+          <button class="btn primary" id="eb-retry" type="button" hidden>Try again</button>
+        </div>
+      </div>
+      <div class="find" id="find" role="search">
+        <label class="in"><svg class="i"><use href="#i-search"/></svg><input id="find-in" placeholder="Find in this file" spellcheck="false" autocomplete="off"><span class="count" id="find-count"></span></label>
+        <button class="opt" id="find-case" type="button" data-tip="Match case">Aa</button>
+        <button class="opt" id="find-word" type="button" data-tip="Whole word">ab|</button>
+        <button class="ibtn" id="find-prev" type="button" data-tip="Previous (Shift+Enter)"><svg class="i"><use href="#i-up"/></svg></button>
+        <button class="ibtn" id="find-next" type="button" data-tip="Next (Enter)"><svg class="i"><use href="#i-down"/></svg></button>
+        <button class="ibtn" id="find-close" type="button" data-tip="Close (Esc)"><svg class="i"><use href="#i-x"/></svg></button>
+      </div>
+      <div class="etb" id="etb" role="toolbar" aria-label="Formatting">
+        <button class="dd etb-dd" type="button" id="tb-block" data-tip="Paragraph or heading (Ctrl+Alt+0 to Ctrl+Alt+6)" aria-haspopup="listbox" aria-expanded="false"><span class="dd-v">Paragraph</span><svg class="i"><use href="#i-down"/></svg></button>
+        <span class="tsep"></span>
+        <button class="ibtn" type="button" data-tb="bold" data-tip="Bold (Ctrl+B)" aria-label="Bold"><svg class="i"><use href="#i-bold"/></svg></button>
+        <button class="ibtn" type="button" data-tb="italic" data-tip="Italic (Ctrl+I)" aria-label="Italic"><svg class="i"><use href="#i-italic"/></svg></button>
+        <button class="ibtn" type="button" data-tb="strike" data-tip="Strikethrough (Ctrl+Shift+X)" aria-label="Strikethrough"><svg class="i"><use href="#i-strike"/></svg></button>
+        <button class="ibtn" type="button" data-tb="code" data-tip="Code in the text (Ctrl+`)" aria-label="Inline code"><svg class="i"><use href="#i-code"/></svg></button>
+        <button class="ibtn" type="button" data-tb="link" data-tip="Link (Ctrl+K)" aria-label="Link"><svg class="i"><use href="#i-link"/></svg></button>
+        <span class="tsep"></span>
+        <button class="ibtn" type="button" data-tb="bullet" data-tip="Bulleted list (Ctrl+Shift+8)" aria-label="Bulleted list"><svg class="i"><use href="#i-list"/></svg></button>
+        <button class="ibtn" type="button" data-tb="ordered" data-tip="Numbered list (Ctrl+Shift+7)" aria-label="Numbered list"><svg class="i"><use href="#i-list-ordered"/></svg></button>
+        <button class="ibtn" type="button" data-tb="task" data-tip="Task list (Ctrl+Shift+9)" aria-label="Task list"><svg class="i"><use href="#i-list-task"/></svg></button>
+        <span class="tsep"></span>
+        <button class="ibtn" type="button" data-tb="quote" data-tip="Quote (Ctrl+Shift+.)" aria-label="Quote"><svg class="i"><use href="#i-quote"/></svg></button>
+        <button class="ibtn" type="button" data-tb="code-block" data-tip="Code block (Ctrl+Alt+C)" aria-label="Code block"><svg class="i"><use href="#i-code-block"/></svg></button>
+        <button class="ibtn" type="button" data-tb="table" data-tip="Insert a table, 3 by 3 with a header row (Ctrl+Alt+T)" aria-label="Insert a table"><svg class="i"><use href="#i-table"/></svg></button>
+        <button class="ibtn" type="button" data-tb="rule" data-tip="Insert a horizontal rule (Ctrl+Alt+R)" aria-label="Insert a horizontal rule"><svg class="i"><use href="#i-rule"/></svg></button>
+        <span class="tsep"></span>
+        <button class="ibtn" type="button" data-tb="undo" data-tip="Undo (Ctrl+Z)" aria-label="Undo"><svg class="i"><use href="#i-undo"/></svg></button>
+        <button class="ibtn" type="button" data-tb="redo" data-tip="Redo (Ctrl+Y)" aria-label="Redo"><svg class="i"><use href="#i-redo"/></svg></button>
+        <span class="tsep"></span>
+        <button class="ibtn spell-btn" type="button" id="tb-spell" data-tip="Spelling" aria-label="Spelling" aria-haspopup="menu" aria-expanded="false"><svg class="sp-ic" viewBox="0 0 30 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12.5c0-2 1.4-3.2 3.2-3.2S8.3 10.5 8.3 12.5v3.2M8.3 13.2c-.6-.5-1.6-.7-2.6-.7-1.8 0-3 .9-3 2.1 0 1 .8 1.6 2 1.6 1.6 0 3-1 3.6-2.3M11 4.5v11.2M11 12.4c0-1.9 1.3-3.1 2.9-3.1s2.9 1.4 2.9 3.2-1.3 3.2-2.9 3.2S11 14.4 11 12.4zM24.4 10.2a3 3 0 1 0 0 4.6"/></svg><span class="n" hidden>0</span></button>
+      </div>
+      <div class="ruler" id="ruler"><div class="thumb" id="thumb"></div></div>
+      <div class="scroller" id="scroller" tabindex="-1">
+        <article class="doc" id="doc"></article>
+        <div class="start" id="start">
+          <div class="banner" id="default-banner" hidden><svg class="i"><use href="#i-info"/></svg><span><b>Visor is not your default Markdown app yet.</b> Double-clicking a <code>.md</code> file opens another app.</span><span class="btns"><button class="btn small primary" id="b-make-default">Make Visor the default</button><button class="btn small" id="b-not-now">Not now</button></span></div>
+          <div class="hero">
+            <svg class="logo"><use href="#logo"/></svg>
+            <div><h1>Open something to read</h1><p>Drop a Markdown file anywhere on this window, or pick one.</p>
+              <div class="btns"><button class="btn primary" id="b-open"><svg class="i"><use href="#i-file"/></svg>Open file <kbd>Ctrl+O</kbd></button><button class="btn" id="b-quick"><svg class="i"><use href="#i-search"/></svg>Quick open <kbd>Ctrl+P</kbd></button><button class="btn" id="b-open-folder" data-tip="Pin a folder to this screen and find a file in it"><svg class="i"><use href="#i-folder"/></svg>Open folder</button></div></div>
+          </div>
+          <div class="cols">
+            <div class="panel">
+              <h2>Recent <span class="n" id="rec-n">0</span><button class="btn small" type="button" id="rec-clear" data-tip="Clear the recent files list (the files stay where they are)"><svg class="i"><use href="#i-trash"/></svg>Clear</button></h2>
+              <div id="recent"></div>
+            </div>
+            <div>
+              <div class="panel">
+                <h2><svg class="i pin-i"><use href="#i-pin"/></svg>Pinned folders <span class="n" id="pins-n"></span></h2>
+                <div class="pins" id="pins"></div>
+              </div>
+              <div class="drop"><svg class="i"><use href="#i-upload"/></svg>Drop .md files or a folder here</div>
+              <div class="panel keys">
+                <h2>Keys</h2>
+                <dl>
+                  <dt><kbd>Ctrl+O</kbd></dt><dd>Open a file in a new tab</dd>
+                  <dt><kbd>Ctrl+P</kbd></dt><dd>Quick open: a file here or a recent one (<kbd>#</kbd> for headings)</dd>
+                  <dt><kbd>Ctrl+F</kbd></dt><dd>Find in the file (<kbd>Enter</kbd> next)</dd>
+                  <dt><kbd>Ctrl+Tab</kbd></dt><dd>Next tab (<kbd>Ctrl+W</kbd> closes one)</dd>
+                  <dt><kbd>F8</kbd></dt><dd>Next change since you last read the file</dd>
+                  <dt><kbd>Ctrl+Shift+C</kbd></dt><dd>Copy the selection, else the file</dd>
+                  <dt><kbd>Ctrl+,</kbd></dt><dd>Settings</dd>
+                  <dt><kbd>Ctrl+/</kbd></dt><dd>Every other key (F1 too)</dd>
+                </dl>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="focus-pill" id="focus-pill"><span>Focus</span><span class="mini"><i id="focus-prog"></i></span><span id="focus-pct">0%</span><button class="btn small" id="b-focus-leave">Esc to leave</button></div>
+    </section>
+  </div>
+
+  <footer class="status">
+    <div class="crumbs" id="crumbs"><span>No file open</span></div>
+    <div class="st-r">
+      <span class="st-edit" id="st-edit" hidden>Editing</span>
+      <span class="live" id="live" data-tip="Watching this file: a save from any program shows here at once" hidden><i></i>Live</span>
+      <span id="st-words"></span>
+      <span id="st-pct" data-tip="How far through the file you are"></span>
+      <span id="st-eol"></span>
+      <button class="st-zoom" id="st-zoom" data-tip="Text size: Ctrl+ and Ctrl- (Ctrl+0 resets)">100%</button>
+    </div>
+  </footer>
+
+  <div class="link-prompt" id="link-prompt" hidden><svg class="i"><use href="#i-link"/></svg><input id="lp-in" placeholder="Link address, then Enter (empty removes the link)" spellcheck="false" autocomplete="off" aria-label="Link address"></div>
+  <div class="lcard" id="lcard" role="tooltip"></div>
+  <div class="scrim" id="scrim"></div>
+  <div class="palette" id="palette" role="dialog" aria-label="Quick open">
+    <div class="pal-in"><svg class="i"><use href="#i-search"/></svg><input id="qo-in" placeholder="Find a file by name or title" spellcheck="false" autocomplete="off">
+      <span class="scope" id="qo-scope"><button type="button" data-scope="folder" data-tip="Files in this file's folder and below (click to search only these)">This folder</button><button type="button" data-scope="recent" data-tip="Files you opened lately (click to search only these)">Recent</button><button type="button" data-scope="pinned" data-tip="Pinned folders (click to search only these)">Pinned</button></span></div>
+    <div class="pal-list" id="qo-list"></div>
+    <div class="pal-foot"><span><kbd>↑</kbd> <kbd>↓</kbd> move</span><span><kbd>Enter</kbd> open</span><span><kbd>Ctrl+Enter</kbd> new tab</span><span><kbd>#</kbd> headings only</span><span class="note" id="qo-note">Searches names and titles</span></div>
+  </div>
+  <div class="modal" id="settings" role="dialog" aria-label="Settings">
+    <div class="m-head"><span class="ftile big"><svg class="i"><use href="#i-sliders"/></svg></span><div><h2>Settings</h2><p>Saved as you change them, in %LOCALAPPDATA%\Visor</p></div><button class="ibtn" id="set-close" type="button" data-tip="Close (Esc)"><svg class="i"><use href="#i-x"/></svg></button></div>
+    <div class="m-body">
+      <div class="grp">
+        <h3><span class="ftile"><svg class="i"><use href="#i-eye"/></svg></span>Look</h3>
+        <div class="set"><span class="lbl">Theme<small id="set-theme-note"></small></span><div class="seg" data-pref="theme"><button type="button" data-v="navy">Navy</button><button type="button" data-v="paper">Paper</button><button type="button" data-v="system" data-tip="Follows Windows: dark is Navy, light is Paper">System</button></div></div>
+        <div class="set"><span class="lbl">Reading width<small>Ctrl+Shift+W cycles</small></span><div class="seg" data-pref="width"><button type="button" data-v="comfortable">Comfortable</button><button type="button" data-v="wide">Wide</button><button type="button" data-v="full">Full</button></div></div>
+        <div class="set"><span class="lbl">Text size<small>Ctrl+plus and Ctrl+minus</small></span><div class="slider"><span class="a-sm">A</span><input type="range" id="set-size" min="60" max="200" step="10" aria-label="Text size"><span class="a-lg">A</span><span class="v" id="set-size-v">16 px</span></div></div>
+        <div class="set"><span class="lbl">Text font</span><button class="dd" type="button" id="set-text-font" aria-label="Text font"><span class="dd-v"></span><svg class="i"><use href="#i-down"/></svg></button></div>
+        <div class="set"><span class="lbl">Code font</span><button class="dd" type="button" id="set-code-font" aria-label="Code font"><span class="dd-v"></span><svg class="i"><use href="#i-down"/></svg></button></div>
+        <div class="set"><span class="lbl">Line spacing</span><div class="seg" data-pref="spacing"><button type="button" data-v="tight">Tight</button><button type="button" data-v="normal">Normal</button><button type="button" data-v="airy">Airy</button></div></div>
+        <div class="sp-grp">
+          <h3><span class="ftile red"><svg class="i"><use href="#i-type"/></svg></span>Spelling</h3>
+          <div class="set"><span class="lbl">Check spelling<small>Red wavy lines under unknown words; code, links, and paths are skipped</small></span><button class="tog" type="button" role="switch" data-pref="spell" aria-label="Check spelling"></button></div>
+          <div class="set"><span class="lbl">Mark words<small>Ctrl+Alt+S turns it on or off</small></span><div class="seg" data-pref="spellWhen"><button type="button" data-v="editing">While editing</button><button type="button" data-v="always">Always</button></div></div>
+          <div class="set"><span class="lbl">Language<small id="set-dict-n">Your dictionary: no words yet</small></span><span class="sp-dict"><button class="dd" type="button" id="set-spell-lang" aria-label="Language"><span class="dd-v"></span><svg class="i"><use href="#i-down"/></svg></button><button class="btn small" type="button" id="set-dict-edit" data-tip="Opens the words you added from the right-click menu in Notepad, one word per line"><svg class="i"><use href="#i-book"/></svg>Edit</button></span></div>
+        </div>
+      </div>
+      <div class="m-col">
+        <div class="grp">
+          <h3><span class="ftile green"><svg class="i"><use href="#i-book"/></svg></span>Reading</h3>
+          <div class="set"><span class="lbl">Live reload<small>Redraw when the file is saved</small></span><button class="tog" type="button" role="switch" data-pref="live" aria-label="Live reload"></button></div>
+          <div class="set"><span class="lbl">Review marks<small>Show what changed since you last read a file</small></span><button class="tog" type="button" role="switch" data-pref="marks" aria-label="Review marks"></button></div>
+          <div class="set"><span class="lbl">Remember where I was in each file</span><button class="tog" type="button" role="switch" data-pref="remember" aria-label="Remember where I was in each file"></button></div>
+          <div class="set"><span class="lbl">A link to a .md file opens<small>Ctrl+click does the other</small></span><div class="seg" data-pref="linkOpens"><button type="button" data-v="here">Here</button><button type="button" data-v="tab">New tab</button></div></div>
+        </div>
+        <div class="grp">
+          <h3><span class="ftile violet"><svg class="i"><use href="#i-window"/></svg></span>Files and Windows</h3>
+          <div class="set"><span class="lbl">Files list shows other files too<small>They open in their own app</small></span><button class="tog" type="button" role="switch" data-pref="otherFiles" aria-label="Files list shows other files too"></button></div>
+          <div class="set"><span class="lbl">Default Markdown app<small>Visor opens .md and .markdown</small></span><span id="set-default"></span></div>
+          <div class="set"><span class="lbl">Keep running after the window closes<small>Files open instantly; Visor waits in the notification area</small></span><button class="tog" type="button" role="switch" data-pref="keepRunning" aria-label="Keep running after the window closes"></button></div>
+          <div class="set"><span class="lbl">Recent files<small id="set-recent-n"></small></span><button class="btn small" type="button" id="set-recent-clear"><svg class="i"><use href="#i-trash"/></svg>Clear</button></div>
+        </div>
+      </div>
+    </div>
+    <div class="m-foot"><span id="set-ver">Visor</span><button class="btn small" type="button" id="set-reset" data-tip="Every setting in this dialog back to how Visor starts (recent files, pins, and places stay)"><svg class="i"><use href="#i-reset"/></svg><span id="set-reset-t">Reset to defaults</span></button><button class="btn small" type="button" id="set-reveal" data-tip="Open Visor's folder in Explorer with settings.json selected"><svg class="i"><use href="#i-folder-open"/></svg>Show settings.json in Explorer</button></div>
+  </div>
+  <div class="modal keys-map" id="keys" role="dialog" aria-label="Keyboard shortcuts">
+    <div class="m-head"><span class="ftile big"><svg class="i"><use href="#i-keyboard"/></svg></span><div><h2>Keyboard shortcuts</h2><p>Ctrl+/ or F1 shows this list; Esc closes it</p></div><button class="ibtn" id="km-close" type="button" data-tip="Close (Esc)"><svg class="i"><use href="#i-x"/></svg></button></div>
+    <div class="km-body" id="km-body"></div>
+  </div>
+  <div class="toast" id="toast" hidden></div>
+</div>
+<script type="module" src="reader.js"></script>
+</body>
+</html>
